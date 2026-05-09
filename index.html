@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妈妈，母亲节快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "微软雅黑", sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e9 50%, #ffd6e0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 主卡片 */
+        .greeting-card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 85%;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 45px;
+            animation: beat 1.2s infinite ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #c1121f;
+            font-size: 32px;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .message {
+            color: #444;
+            line-height: 2;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .footer-heart {
+            color: #ff4d6d;
+            font-size: 35px;
+            animation: beat 1.2s infinite ease-in-out;
+        }
+
+        /* 心跳动画 */
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        /* 樱花飘落效果 */
+        .sakura {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffb7c5;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* 小爱心装饰 */
+        .small-heart {
+            position: absolute;
+            color: #ff8fab;
+            font-size: 16px;
+            animation: float 3s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="greeting-card">
+        <div class="heart-icon">❤️</div>
+        <h1>妈妈，母亲节快乐！</h1>
+        <div class="message">
+            谢谢你，不是超人，却为我变成了万能。<br>
+            谢谢你，用温柔撑起了我整个世界。<br>
+            愿时光慢些走，让我有更多机会爱你。<br>
+            愿你永远被爱包围，永远自在如风。<br>
+            妈妈，我爱你，不止今天，而是每一天。
+        </div>
+        <div class="footer-heart">❤️</div>
+    </div>
+
+    <script>
+        // 生成樱花花瓣
+        function createSakura() {
+            const count = 40;
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement("div");
+                petal.classList.add("sakura");
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${Math.random() * 8 + 6}s`;
+                petal.style.animationDelay = `${Math.random() * 10}s`;
+                document.body.appendChild(petal);
+            }
+        }
+
+        // 生成浮动小爱心
+        function createSmallHearts() {
+            const count = 15;
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement("div");
+                heart.classList.add("small-heart");
+                heart.innerHTML = "♥";
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.top = `${Math.random() * 100}vh`;
+                heart.style.animationDelay = `${Math.random() * 3}s`;
+                heart.style.fontSize = `${Math.random() * 10 + 12}px`;
+                document.body.appendChild(heart);
+            }
+        }
+
+        // 启动所有效果
+        createSakura();
+        createSmallHearts();
+    </script>
+</body>
+</html>
